@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Experience as ExperienceType } from '@/types';
 
 interface ExperienceProps {
@@ -22,35 +22,7 @@ export function Experience({ experience }: ExperienceProps) {
 
   const lineHeight = useTransform(scrollYProgress, [0, 0.8], ["0%", "100%"]);
 
-  const data = experience?.length ? experience : [
-    {
-      company: "Google",
-      role: "Senior Frontend Engineer",
-      start_date: "2023-01-01",
-      end_date: null,
-      is_current: true,
-      description: "Led the core UI architecture for new consumer products. Mentored junior engineers and improved web performance by 40%.",
-      technologies: ["React", "Next.js", "TypeScript", "Tailwind"]
-    },
-    {
-      company: "Stripe",
-      role: "Frontend Engineer",
-      start_date: "2020-05-01",
-      end_date: "2022-12-31",
-      is_current: false,
-      description: "Developed modern payment interfaces and dashboard components used by millions of users daily.",
-      technologies: ["React", "GraphQL", "Framer Motion"]
-    },
-    {
-      company: "Vercel",
-      role: "UI Designer & Developer",
-      start_date: "2018-03-01",
-      end_date: "2020-04-30",
-      is_current: false,
-      description: "Designed and built highly interactive landing pages and documentation sites.",
-      technologies: ["Next.js", "CSS Modules", "Figma"]
-    }
-  ];
+  const data = experience || [];
 
   return (
     <section id="experience" className="py-32 px-6 bg-white dark:bg-black relative" ref={containerRef}>

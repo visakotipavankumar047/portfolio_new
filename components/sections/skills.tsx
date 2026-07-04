@@ -5,37 +5,14 @@ import { motion, useInView } from 'framer-motion';
 import Image from 'next/image';
 import { Skill } from '@/types';
 
-const defaultSkills: Skill[] = [
-  { category: 'Frontend', name: 'React', image: '/Logos/react.png' },
-  { category: 'Frontend', name: 'Next.js', image: '/Logos/Nextjs.png' },
-  { category: 'Frontend', name: 'TypeScript', image: '/Logos/Typescript.svg.png' },
-  { category: 'Frontend', name: 'JavaScript', image: '/Logos/javascript.jpg' },
-  { category: 'Frontend', name: 'Tailwind CSS', image: '/Logos/tailwindcss.png' },
-  { category: 'Frontend', name: 'Framer Motion', image: '/Logos/Framer-Motion-1200x1159.webp' },
-  { category: 'Frontend', name: 'shadcn/ui', image: '/Logos/shadcnui.png' },
-  { category: 'Backend', name: 'Node.js', image: '/Logos/modejs.webp' },
-  { category: 'Backend', name: 'Express', image: '/Logos/express.webp' },
-  { category: 'Backend', name: 'Python', image: '/Logos/Python.jpg' },
-  { category: 'Backend', name: 'FastAPI', image: '/Logos/fastapi.png' },
-  { category: 'Database', name: 'PostgreSQL', image: '/Logos/Postgresql_elephant.svg.png' },
-  { category: 'Database', name: 'MongoDB', image: '/Logos/mongodb.jpg' },
-  { category: 'Database', name: 'MySQL', image: '/Logos/mysql.png' },
-  { category: 'Database', name: 'Redis', image: '/Logos/thumbnail-0d651b12.png' },
-  { category: 'Cloud & DevOps', name: 'AWS', image: '/Logos/aws.webp' },
-  { category: 'Cloud & DevOps', name: 'Azure', image: '/Logos/azure.png' },
-  { category: 'Cloud & DevOps', name: 'Docker', image: '/Logos/docker.png' },
-  { category: 'Machine Learning', name: 'TensorFlow', image: '/Logos/tensorflow.png' },
-  { category: 'Machine Learning', name: 'PyTorch', image: '/Logos/pytourch.png' },
-  { category: 'Machine Learning', name: 'Scikit-Learn', image: '/Logos/scikitlearn-logo-300.png' },
-  { category: 'Machine Learning', name: 'OpenCV', image: '/Logos/opencv.png' },
-  { category: 'Design', name: 'Figma', image: '/Logos/figma.png' },
-];
+// No default skills anymore
 
 interface SkillsProps {
   skills?: Skill[];
+  categoryFilter?: string;
 }
 
-export function Skills({ skills }: SkillsProps) {
+export function Skills({ skills, categoryFilter }: SkillsProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -67,22 +44,16 @@ export function Skills({ skills }: SkillsProps) {
 
   const combinedMap = new Map<string, Skill>();
   
-  // Add defaults first to ensure all categories and base skills are present
-  defaultSkills.forEach(skill => {
-    combinedMap.set(skill.name.toLowerCase(), skill);
-  });
-  
-  // Override/Add with DB skills
+  // Only use DB skills
   if (skills && skills.length > 0) {
     skills.forEach(skill => {
       const key = skill.name.toLowerCase();
-      const existing = combinedMap.get(key);
-      combinedMap.set(key, {
-        ...existing,
-        ...skill,
-        // Ensure image is resolved from DB, existing default, or logoMap
-        image: skill.image || existing?.image || logoMap[key]
-      });
+      if (!categoryFilter || skill.category === categoryFilter) {
+        combinedMap.set(key, {
+          ...skill,
+          image: skill.icon || skill.image || logoMap[key]
+        });
+      }
     });
   }
 

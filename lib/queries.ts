@@ -93,6 +93,18 @@ export async function getServices() {
   }
 }
 
+export async function getServiceById(id: string) {
+  if (!isSupabaseConfigured()) return null;
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.from('services').select('*').eq('id', id).single();
+    if (error) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 export async function getTestimonials() {
   if (!isSupabaseConfigured()) return fallbackTestimonials;
   try {

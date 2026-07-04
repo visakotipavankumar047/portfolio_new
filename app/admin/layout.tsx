@@ -7,7 +7,8 @@ const sidebarLinks = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { name: 'Projects', href: '/admin/projects', icon: FileCode2 },
   { name: 'Experience', href: '/admin/experience', icon: Briefcase },
-  { name: 'Skills', href: '/admin/skills', icon: Settings }, // Reused Settings icon for Skills, or we can use Code/Wrench
+  { name: 'Skills', href: '/admin/skills', icon: Settings },
+  { name: 'Services', href: '/admin/services', icon: Briefcase }, // Reusing Briefcase for now
 ];
 
 export default function AdminLayout({

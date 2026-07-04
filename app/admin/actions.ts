@@ -190,10 +190,22 @@ export async function addSkill(formData: FormData) {
   const category = formData.get('category') as string;
   const progress = parseInt(formData.get('progress') as string) || 0;
 
+  let image_url = formData.get('image_url') as string || null;
+  const image_file = formData.get('image_file') as File | null;
+  
+  if (image_file && image_file.size > 0) {
+    const bytes = await image_file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+    const filename = `${Date.now()}-${image_file.name.replace(/\s+/g, '_')}`;
+    const uploadDir = join(process.cwd(), 'public', 'uploads');
+    await writeFile(join(uploadDir, filename), buffer);
+    image_url = `/uploads/${filename}`;
+  }
+
   try {
     await pool.query(
-      `INSERT INTO skills (name, category, progress) VALUES ($1, $2, $3)`,
-      [name, category, progress]
+      `INSERT INTO skills (name, category, progress, icon) VALUES ($1, $2, $3, $4)`,
+      [name, category, progress, image_url]
     );
     revalidatePath('/admin/skills');
     revalidatePath('/about');
@@ -209,11 +221,30 @@ export async function editSkill(id: string, formData: FormData) {
   const category = formData.get('category') as string;
   const progress = parseInt(formData.get('progress') as string) || 0;
 
+  let image_url = formData.get('image_url') as string || null;
+  const image_file = formData.get('image_file') as File | null;
+  
+  if (image_file && image_file.size > 0) {
+    const bytes = await image_file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+    const filename = `${Date.now()}-${image_file.name.replace(/\s+/g, '_')}`;
+    const uploadDir = join(process.cwd(), 'public', 'uploads');
+    await writeFile(join(uploadDir, filename), buffer);
+    image_url = `/uploads/${filename}`;
+  }
+
   try {
-    await pool.query(
-      `UPDATE skills SET name = $1, category = $2, progress = $3 WHERE id = $4`,
-      [name, category, progress, id]
-    );
+    if (image_url || image_file?.size) {
+      await pool.query(
+        `UPDATE skills SET name = $1, category = $2, progress = $3, icon = $4 WHERE id = $5`,
+        [name, category, progress, image_url, id]
+      );
+    } else {
+      await pool.query(
+        `UPDATE skills SET name = $1, category = $2, progress = $3 WHERE id = $4`,
+        [name, category, progress, id]
+      );
+    }
     revalidatePath('/admin/skills');
     revalidatePath('/about');
     return { success: true };
@@ -228,6 +259,59 @@ export async function deleteSkill(id: string) {
     await pool.query('DELETE FROM skills WHERE id = $1', [id]);
     revalidatePath('/admin/skills');
     revalidatePath('/about');
+    return { success: true };
+  } catch (error: unknown) {
+    return { error: error instanceof Error ? error.message : 'Unknown error' };
+  }
+}
+
+// -- SERVICES --
+
+export async function addService(formData: FormData) {
+  const title = formData.get('title') as string;
+  const description = formData.get('description') as string;
+  const icon = formData.get('icon') as string || null;
+  const skill_category = formData.get('skill_category') as string || null;
+
+  try {
+    await pool.query(
+      `INSERT INTO services (title, description, icon, skill_category) VALUES ($1, $2, $3, $4)`,
+      [title, description, icon, skill_category]
+    );
+    revalidatePath('/admin/services');
+    revalidatePath('/');
+    return { success: true };
+  } catch (error: unknown) {
+    console.error(error);
+    return { error: error instanceof Error ? error.message : 'Unknown error' };
+  }
+}
+
+export async function editService(id: string, formData: FormData) {
+  const title = formData.get('title') as string;
+  const description = formData.get('description') as string;
+  const icon = formData.get('icon') as string || null;
+  const skill_category = formData.get('skill_category') as string || null;
+
+  try {
+    await pool.query(
+      `UPDATE services SET title = $1, description = $2, icon = $3, skill_category = $4 WHERE id = $5`,
+      [title, description, icon, skill_category, id]
+    );
+    revalidatePath('/admin/services');
+    revalidatePath('/');
+    return { success: true };
+  } catch (error: unknown) {
+    console.error(error);
+    return { error: error instanceof Error ? error.message : 'Unknown error' };
+  }
+}
+
+export async function deleteService(id: string) {
+  try {
+    await pool.query('DELETE FROM services WHERE id = $1', [id]);
+    revalidatePath('/admin/services');
+    revalidatePath('/');
     return { success: true };
   } catch (error: unknown) {
     return { error: error instanceof Error ? error.message : 'Unknown error' };

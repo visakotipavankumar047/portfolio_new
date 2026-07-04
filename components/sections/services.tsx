@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import Link from 'next/link';
 import { 
   MonitorSmartphone, 
   Database, 
@@ -34,48 +35,17 @@ function resolveIcon(icon: Service['icon']): React.ComponentType<{ className?: s
   return icon;
 }
 
-const defaultServices: Service[] = [
-  {
-    icon: MonitorSmartphone,
-    title: 'Frontend Development',
-    description: 'Building responsive, pixel-perfect user interfaces using modern frameworks like React, Next.js, and Vue.',
-  },
-  {
-    icon: Database,
-    title: 'Backend Engineering',
-    description: 'Designing scalable architectures and building robust APIs using Node.js, Python, and cloud infrastructure.',
-  },
-  {
-    icon: Palette,
-    title: 'UI/UX Design',
-    description: 'Creating intuitive and engaging user experiences with a focus on accessibility and modern aesthetics.',
-  },
-  {
-    icon: Rocket,
-    title: 'Performance Optimization',
-    description: 'Auditing and improving web applications for maximum speed, SEO, and flawless user experience.',
-  },
-  {
-    icon: Code2,
-    title: 'Architecture Consultation',
-    description: 'Providing expert guidance on technology stack selection and system design for complex web applications.',
-  },
-  {
-    icon: Layers,
-    title: 'Full Stack Integration',
-    description: 'Seamlessly connecting frontend applications with backend services and third-party APIs.',
-  },
-];
+// No default services anymore
 
 interface ServicesProps {
   services?: Service[];
 }
 
-export function Services({ services = defaultServices }: ServicesProps) {
+export function Services({ services = [] }: ServicesProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const displayServices = services?.length ? services : defaultServices;
+  const displayServices = services || [];
 
   return (
     <section id="services" className="py-32 px-6 bg-zinc-50 dark:bg-black relative overflow-hidden flex-1">
@@ -134,12 +104,21 @@ export function Services({ services = defaultServices }: ServicesProps) {
                   </p>
                   
                   <div className="mt-auto">
-                    <span className="inline-flex items-center text-sm font-medium text-primary cursor-pointer hover:underline">
-                      Learn more
-                      <svg className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </span>
+                    {service.id ? (
+                      <Link href={`/services/${service.id}`} className="inline-flex items-center text-sm font-medium text-primary cursor-pointer hover:underline group/link">
+                        Learn more
+                        <svg className="ml-2 w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                      </Link>
+                    ) : (
+                      <span className="inline-flex items-center text-sm font-medium text-primary cursor-pointer hover:underline">
+                        Learn more
+                        <svg className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                      </span>
+                    )}
                   </div>
                 </div>
               </motion.div>

@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import Image from 'next/image';
 import { Profile, Achievement } from '@/types';
 
 interface AboutProps {
@@ -15,7 +16,7 @@ export function About({ profile, achievements }: AboutProps) {
 
   const stats = achievements?.length ? achievements : [];
 
-  const bio = profile?.bio || "I am a passionate Full Stack Engineer specializing in building exceptional digital experiences. Currently, I'm focused on building accessible, human-centered products at leading tech companies.";
+  const bio = profile?.bio || "";
 
   // Find the years of experience stat for the badge, or default to empty if not found
   const yearsExpStat = stats.find(s => s.title?.toLowerCase().includes('year'));
@@ -34,7 +35,7 @@ export function About({ profile, achievements }: AboutProps) {
           <div className="w-full md:w-5/12 relative">
             <div className="aspect-[4/5] rounded-3xl overflow-hidden relative group bg-zinc-200 dark:bg-zinc-800">
               {profile?.avatar_url ? (
-                <img src={profile.avatar_url} alt="Profile" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={profile.avatar_url} alt="Profile" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-zinc-400">
                   <span>Avatar Placeholder</span>

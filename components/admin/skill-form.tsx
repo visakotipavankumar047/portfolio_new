@@ -9,6 +9,7 @@ export interface Skill {
   name: string;
   category: string;
   progress: number;
+  icon?: string | null;
 }
 
 export function SkillFormModal({ 
@@ -59,10 +60,20 @@ export function SkillFormModal({
               <option value="Frontend">Frontend</option>
               <option value="Backend">Backend</option>
               <option value="Database">Database</option>
+              <option value="DevOps">DevOps</option>
               <option value="Cloud & DevOps">Cloud & DevOps</option>
+              <option value="Machine Learning">Machine Learning</option>
               <option value="Design">Design</option>
               <option value="Other">Other</option>
             </select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Logo URL (Optional)</label>
+            <input name="image_url" defaultValue={skill?.icon || ''} placeholder="https://..." className="w-full px-3 py-2 border rounded-lg dark:bg-zinc-900 dark:border-zinc-800" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Upload Logo (Optional)</label>
+            <input name="image_file" type="file" accept="image/*" className="w-full px-3 py-2 border rounded-lg dark:bg-zinc-900 dark:border-zinc-800" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Progress (%)</label>
