@@ -1,0 +1,145 @@
+// Fallback data used when Supabase is unreachable (paused/offline).
+// Replace this content with your own data, or set up your Supabase project
+// and run lib/supabase/schema.sql to switch to live data automatically.
+
+export const fallbackProfile = {
+  id: 'placeholder',
+  full_name: 'Your Name',
+  title: 'Full Stack Developer & Designer',
+  bio: 'I design and build beautiful, high-performance digital experiences. Passionate about clean code, pixel-perfect design, and pushing the boundaries of what\'s possible on the web.',
+  avatar_url: null,
+  resume_url: '#',
+  email: 'hello@example.com',
+  github_url: 'https://github.com',
+  linkedin_url: 'https://linkedin.com',
+  twitter_url: 'https://twitter.com',
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString(),
+};
+
+export const fallbackAchievements = [
+  { id: '1', title: 'Projects Completed', value: '10+', icon: 'folder', order: 0 },
+  { id: '2', title: 'Years Experience', value: '3+', icon: 'clock', order: 1 },
+];
+
+export const fallbackExperience = [
+  {
+    id: '1',
+    company: 'Tech Company',
+    role: 'Senior Full Stack Developer',
+    start_date: '2023-01-01',
+    end_date: null,
+    is_current: true,
+    description: 'Leading development of cloud-native applications using React, Node.js, and AWS. Architecting scalable microservices and mentoring junior developers.',
+    technologies: ['React', 'Node.js', 'TypeScript', 'AWS', 'PostgreSQL'],
+    order: 0,
+  },
+  {
+    id: '2',
+    company: 'Digital Agency',
+    role: 'Frontend Developer',
+    start_date: '2021-06-01',
+    end_date: '2022-12-31',
+    is_current: false,
+    description: 'Built responsive, high-performance web applications for Fortune 500 clients. Implemented design systems and component libraries used across multiple projects.',
+    technologies: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'GraphQL'],
+    order: 1,
+  },
+  {
+    id: '3',
+    company: 'Startup Inc.',
+    role: 'Junior Developer',
+    start_date: '2020-01-01',
+    end_date: '2021-05-31',
+    is_current: false,
+    description: 'Developed and maintained full-stack web applications. Collaborated with cross-functional teams to deliver products from concept to launch.',
+    technologies: ['JavaScript', 'React', 'Express', 'MongoDB'],
+    order: 2,
+  },
+];
+
+export const fallbackSkills = [
+  { id: '1', category: 'Frontend', name: 'React', icon: null, progress: 95, order: 0 },
+  { id: '2', category: 'Frontend', name: 'Next.js', icon: null, progress: 93, order: 1 },
+  { id: '3', category: 'Frontend', name: 'TypeScript', icon: null, progress: 90, order: 2 },
+  { id: '4', category: 'Frontend', name: 'JavaScript', icon: null, progress: 95, order: 3 },
+  { id: '5', category: 'Frontend', name: 'Tailwind CSS', icon: null, progress: 92, order: 4 },
+  { id: '6', category: 'Frontend', name: 'Framer Motion', icon: null, progress: 85, order: 5 },
+  { id: '7', category: 'Frontend', name: 'shadcn/ui', icon: null, progress: 88, order: 6 },
+  { id: '8', category: 'Backend', name: 'Node.js', icon: null, progress: 88, order: 7 },
+  { id: '9', category: 'Backend', name: 'Express', icon: null, progress: 85, order: 8 },
+  { id: '10', category: 'Backend', name: 'Python', icon: null, progress: 78, order: 9 },
+  { id: '11', category: 'Backend', name: 'FastAPI', icon: null, progress: 75, order: 10 },
+  { id: '12', category: 'Database', name: 'PostgreSQL', icon: null, progress: 82, order: 11 },
+  { id: '13', category: 'Database', name: 'MongoDB', icon: null, progress: 80, order: 12 },
+  { id: '14', category: 'Database', name: 'MySQL', icon: null, progress: 78, order: 13 },
+  { id: '15', category: 'Database', name: 'Redis', icon: null, progress: 72, order: 14 },
+  { id: '16', category: 'Cloud & DevOps', name: 'Docker', icon: null, progress: 75, order: 15 },
+  { id: '17', category: 'Cloud & DevOps', name: 'AWS', icon: null, progress: 70, order: 16 },
+  { id: '18', category: 'Cloud & DevOps', name: 'Azure', icon: null, progress: 68, order: 17 },
+  { id: '19', category: 'Machine Learning', name: 'TensorFlow', icon: null, progress: 72, order: 18 },
+  { id: '20', category: 'Machine Learning', name: 'PyTorch', icon: null, progress: 70, order: 19 },
+  { id: '21', category: 'Machine Learning', name: 'Scikit-Learn', icon: null, progress: 75, order: 20 },
+  { id: '22', category: 'Machine Learning', name: 'OpenCV', icon: null, progress: 68, order: 21 },
+  { id: '23', category: 'Design', name: 'Figma', icon: null, progress: 88, order: 22 },
+];
+
+export const fallbackProjects = [
+  {
+    id: '1',
+    title: 'E-Commerce Platform',
+    slug: 'ecommerce-platform',
+    description: 'A modern, full-stack e-commerce platform with real-time inventory, Stripe payments, and an AI-powered recommendation engine.',
+    image_url: null,
+    video_url: null,
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    features: ['Real-time inventory', 'Stripe payments', 'AI recommendations'],
+    tech_stack: ['Next.js', 'TypeScript', 'Prisma', 'Stripe', 'Tailwind CSS'],
+    challenges: null,
+    solutions: null,
+    order: 0,
+  },
+  {
+    id: '2',
+    title: 'AI Dashboard',
+    slug: 'ai-dashboard',
+    description: 'An analytics dashboard powered by machine learning, providing actionable insights from complex datasets with beautiful data visualizations.',
+    image_url: null,
+    video_url: null,
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    features: ['ML-powered insights', 'Real-time charts', 'Data export'],
+    tech_stack: ['React', 'D3.js', 'Python', 'FastAPI', 'PostgreSQL'],
+    challenges: null,
+    solutions: null,
+    order: 1,
+  },
+  {
+    id: '3',
+    title: 'Social Media App',
+    slug: 'social-media-app',
+    description: 'A real-time social media application with live messaging, stories, and a content recommendation feed built with WebSockets.',
+    image_url: null,
+    video_url: null,
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    features: ['Real-time messaging', 'Stories', 'Content feed'],
+    tech_stack: ['React Native', 'Node.js', 'Socket.io', 'Redis', 'MongoDB'],
+    challenges: null,
+    solutions: null,
+    order: 2,
+  },
+];
+
+export const fallbackTestimonials = [
+  {
+    id: '1',
+    name: 'Jane Smith',
+    company: 'Tech Corp',
+    role: 'CTO',
+    image_url: null,
+    content: 'An exceptional developer who consistently delivers beyond expectations. Their attention to detail and ability to solve complex problems is remarkable.',
+    order: 0,
+  },
+];
