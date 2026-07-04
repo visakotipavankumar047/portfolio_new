@@ -10,6 +10,13 @@
 		"nodejs_compat",
 		"global_fetch_strictly_public"
 	],
+	"vars": {
+		"NEXT_PUBLIC_SUPABASE_URL": "https://eltuklputvpzxgcwssog.supabase.co",
+		"NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_FTpa9Wx5yjlA79I9TQ4dyA_k2qzKLVT",
+		"DATABASE_URL": "postgresql://postgres.eltuklputvpzxgcwssog:Cxl3NRvl5H6tjAjD@aws-1-ap-southeast-2.pooler.supabase.com:6543/postgres?pgbouncer=true",
+		"BETTER_AUTH_SECRET": "OYYvEovKR86FmMgoSyfTXYiuEmvr2BlE",
+		"BETTER_AUTH_URL": "https://pavankumarportfolio.qzz.io/"
+	},
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
