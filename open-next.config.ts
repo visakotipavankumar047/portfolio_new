@@ -9,5 +9,5 @@ export default {
     // See https://opennext.js.org/cloudflare/caching for more details
     // incrementalCache: r2IncrementalCache
   }),
-  edgeExternals: ['pg-cloudflare'],
+  edgeExternals: ['pg-cloudflare', 'node:crypto'],
 };
