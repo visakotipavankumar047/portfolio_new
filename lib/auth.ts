@@ -8,4 +8,5 @@ export const auth = betterAuth({
     emailAndPassword: {
         enabled: true
     },
+    trustedOrigins: ["http://localhost:3000", "https://pavankumarportfolio.qzz.io"],
 });

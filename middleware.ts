@@ -3,18 +3,23 @@ import { NextResponse, type NextRequest } from 'next/server'
 export async function middleware(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith('/admin')) {
     try {
-      // Fetch session from better-auth endpoint
+      const headers = new Headers(request.headers);
+      
       const response = await fetch(new URL('/api/auth/get-session', request.url), {
-        headers: {
-          cookie: request.headers.get("cookie") || "",
-        }
+        headers: headers
       });
       
+      if (!response.ok) {
+        console.error("Session fetch failed:", response.status, await response.text());
+        return NextResponse.redirect(new URL('/login', request.url))
+      }
+      
       const session = await response.json();
-      if (!session) {
+      if (!session || !session.session) {
         return NextResponse.redirect(new URL('/login', request.url))
       }
     } catch (error) {
+      console.error("Middleware session error:", error);
       return NextResponse.redirect(new URL('/login', request.url))
     }
   }

@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { authClient } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
 
-import { redirect } from 'next/navigation';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -17,17 +16,22 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    const { data, error } = await authClient.signIn.email({
-      email,
-      password,
-    });
-    
-    if (error) {
-      setError(error.message || "Failed to sign in");
-    } else {
-      router.push('/admin');
+    try {
+      const { error } = await authClient.signIn.email({
+        email,
+        password,
+      });
+      
+      if (error) {
+        setError(error.message || "Failed to sign in");
+      } else {
+        router.push('/admin');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "An unexpected error occurred");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
 
