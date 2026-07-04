@@ -2,7 +2,8 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 // import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
 
-const config = {
+// eslint-disable-next-line import/no-anonymous-default-export
+export default {
   ...defineCloudflareConfig({
     // For best results consider enabling R2 caching
     // See https://opennext.js.org/cloudflare/caching for more details
@@ -10,5 +11,3 @@ const config = {
   }),
   edgeExternals: ['pg-cloudflare'],
 };
-
-export default config;
