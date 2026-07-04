@@ -7,8 +7,6 @@ import { useRouter } from 'next/navigation';
 import { redirect } from 'next/navigation';
 
 export default function LoginPage() {
-  // Automatically redirect to the admin dashboard instead of showing sign-in
-  redirect('/admin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -32,30 +30,13 @@ export default function LoginPage() {
     setLoading(false);
   };
 
-  const handleSignUp = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-    const { data, error } = await authClient.signUp.email({
-      email,
-      password,
-      name: "Admin",
-    });
-    
-    if (error) {
-      setError(error.message || "Failed to sign up");
-    } else {
-      router.push('/admin');
-    }
-    setLoading(false);
-  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-black px-6">
       <div className="w-full max-w-md p-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-xl">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-heading font-bold mb-2">Welcome Back</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Sign in or create your admin dashboard account</p>
+          <h1 className="text-2xl font-heading font-bold mb-2">Admin Login</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">Sign in to your admin dashboard</p>
         </div>
 
         {error && (
@@ -97,7 +78,6 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="flex flex-col gap-3">
             <button 
               onClick={handleSignIn}
               disabled={loading}
@@ -105,14 +85,6 @@ export default function LoginPage() {
             >
               {loading ? "Please wait..." : "Sign In"}
             </button>
-            <button 
-              onClick={handleSignUp}
-              disabled={loading}
-              className="w-full py-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white rounded-xl font-medium hover:scale-[1.02] active:scale-[0.98] transition-transform disabled:opacity-50"
-            >
-              Sign Up
-            </button>
-          </div>
         </form>
       </div>
     </div>

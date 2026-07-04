@@ -1,10 +1,22 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function middleware(request: NextRequest) {
-  // Protected routes condition
-  // Disabled authentication for easy admin access
   if (request.nextUrl.pathname.startsWith('/admin')) {
-    // Authentication bypassed
+    try {
+      // Fetch session from better-auth endpoint
+      const response = await fetch(new URL('/api/auth/get-session', request.url), {
+        headers: {
+          cookie: request.headers.get("cookie") || "",
+        }
+      });
+      
+      const session = await response.json();
+      if (!session) {
+        return NextResponse.redirect(new URL('/login', request.url))
+      }
+    } catch (error) {
+      return NextResponse.redirect(new URL('/login', request.url))
+    }
   }
 
   return NextResponse.next()
