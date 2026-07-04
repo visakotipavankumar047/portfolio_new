@@ -2,8 +2,30 @@
 
 import pool from '@/lib/db';
 import { revalidatePath } from 'next/cache';
-import { writeFile } from 'fs/promises';
-import { join } from 'path';
+import { createClient } from '@/lib/supabase/server';
+
+async function uploadImageToSupabase(file: File): Promise<string> {
+  const supabase = await createClient();
+  const filename = `${Date.now()}-${file.name.replace(/\s+/g, '_')}`;
+  const buffer = Buffer.from(await file.arrayBuffer());
+  
+  const { error } = await supabase.storage
+    .from('portfolio_images')
+    .upload(filename, buffer, {
+      contentType: file.type || 'image/jpeg',
+      upsert: false
+    });
+    
+  if (error) {
+    throw new Error(`Upload failed: ${error.message}`);
+  }
+  
+  const { data: publicUrlData } = supabase.storage
+    .from('portfolio_images')
+    .getPublicUrl(filename);
+    
+  return publicUrlData.publicUrl;
+}
 
 // -- PROJECTS --
 
@@ -23,12 +45,7 @@ export async function addProject(formData: FormData) {
   const image_file = formData.get('image_file') as File | null;
   
   if (image_file && image_file.size > 0) {
-    const bytes = await image_file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const filename = `${Date.now()}-${image_file.name.replace(/\s+/g, '_')}`;
-    const uploadDir = join(process.cwd(), 'public', 'uploads');
-    await writeFile(join(uploadDir, filename), buffer);
-    image_url = `/uploads/${filename}`;
+    image_url = await uploadImageToSupabase(image_file);
   }
 
   try {
@@ -62,12 +79,7 @@ export async function editProject(id: string, formData: FormData) {
   const image_file = formData.get('image_file') as File | null;
   
   if (image_file && image_file.size > 0) {
-    const bytes = await image_file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const filename = `${Date.now()}-${image_file.name.replace(/\s+/g, '_')}`;
-    const uploadDir = join(process.cwd(), 'public', 'uploads');
-    await writeFile(join(uploadDir, filename), buffer);
-    image_url = `/uploads/${filename}`;
+    image_url = await uploadImageToSupabase(image_file);
   }
 
   try {
@@ -194,12 +206,7 @@ export async function addSkill(formData: FormData) {
   const image_file = formData.get('image_file') as File | null;
   
   if (image_file && image_file.size > 0) {
-    const bytes = await image_file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const filename = `${Date.now()}-${image_file.name.replace(/\s+/g, '_')}`;
-    const uploadDir = join(process.cwd(), 'public', 'uploads');
-    await writeFile(join(uploadDir, filename), buffer);
-    image_url = `/uploads/${filename}`;
+    image_url = await uploadImageToSupabase(image_file);
   }
 
   try {
@@ -225,12 +232,7 @@ export async function editSkill(id: string, formData: FormData) {
   const image_file = formData.get('image_file') as File | null;
   
   if (image_file && image_file.size > 0) {
-    const bytes = await image_file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const filename = `${Date.now()}-${image_file.name.replace(/\s+/g, '_')}`;
-    const uploadDir = join(process.cwd(), 'public', 'uploads');
-    await writeFile(join(uploadDir, filename), buffer);
-    image_url = `/uploads/${filename}`;
+    image_url = await uploadImageToSupabase(image_file);
   }
 
   try {
