@@ -6,10 +6,9 @@ import { redirect } from 'next/navigation';
 export default async function AdminSettings() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect('/login');
-  }
+  
+  // Provide a dummy user if not logged in since we bypassed auth
+  const currentUser = user || { email: "admin@example.com" };
 
   return (
     <div className="space-y-8 max-w-4xl">
@@ -29,7 +28,7 @@ export default async function AdminSettings() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="font-medium mb-1">Email Address</p>
-                <p className="text-sm text-zinc-500">{user.email}</p>
+                <p className="text-sm text-zinc-500">{currentUser.email}</p>
               </div>
               <button className="px-4 py-2 border border-zinc-200 dark:border-zinc-700 rounded-lg text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors">
                 Change Email

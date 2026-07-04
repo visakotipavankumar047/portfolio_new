@@ -2,15 +2,9 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 export async function middleware(request: NextRequest) {
   // Protected routes condition
+  // Disabled authentication for easy admin access
   if (request.nextUrl.pathname.startsWith('/admin')) {
-    // Check for better-auth session token
-    const sessionCookie = request.cookies.get("better-auth.session_token");
-    
-    if (!sessionCookie) {
-      const url = request.nextUrl.clone()
-      url.pathname = '/login'
-      return NextResponse.redirect(url)
-    }
+    // Authentication bypassed
   }
 
   return NextResponse.next()
