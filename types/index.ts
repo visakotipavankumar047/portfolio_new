@@ -67,6 +67,7 @@ export interface Service {
   description?: string;
   icon?: string | React.ComponentType<{ className?: string }> | null;
   skill_category?: string | null;
+  skill_ids?: string[];
   order?: number;
 }
 

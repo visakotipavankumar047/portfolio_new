@@ -26,8 +26,9 @@ const iconMap: Record<string, LucideIcon> = {
   layers: Layers,
 };
 
-export default async function ServiceDetailsPage({ params }: { params: { id: string } }) {
-  const service = await getServiceById(params.id);
+export default async function ServiceDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const service = await getServiceById(id);
   
   if (!service) {
     notFound();
@@ -35,10 +36,10 @@ export default async function ServiceDetailsPage({ params }: { params: { id: str
 
   const allSkills = await getSkills();
   
-  // Filter skills by the category mapped to this service
-  const filteredSkills = service.skill_category 
-    ? allSkills.filter(skill => skill.category === service.skill_category)
-    : [];
+  // Filter skills by the specific IDs mapped to this service, falling back to all skills
+  const filteredSkills = service.skill_ids && service.skill_ids.length > 0
+    ? allSkills.filter(skill => service.skill_ids!.includes(skill.id!))
+    : allSkills;
 
   const Icon = (typeof service.icon === 'string' ? iconMap[service.icon.toLowerCase()] : null) || Layers;
 
@@ -59,10 +60,10 @@ export default async function ServiceDetailsPage({ params }: { params: { id: str
       {filteredSkills.length > 0 ? (
         <div className="mt-20">
           <h2 className="text-3xl font-heading font-bold mb-10 text-center">
-            Skills related to {service.skill_category}
+            Related Skills
           </h2>
-          {/* We reuse the Skills component but pass only the filtered skills */}
-          <Skills skills={filteredSkills} categoryFilter={service.skill_category} />
+          {/* We reuse the Skills component but pass only the explicitly filtered skills */}
+          <Skills skills={filteredSkills} />
         </div>
       ) : (
         <div className="mt-20 text-center text-zinc-500">

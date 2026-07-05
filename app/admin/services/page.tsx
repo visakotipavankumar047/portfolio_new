@@ -1,9 +1,10 @@
-import { getServices } from '@/lib/queries';
+import { getServices, getSkills } from '@/lib/queries';
 import { AddServiceButton, EditServiceButton, DeleteServiceButton } from '@/components/admin/service-form';
 import { Service } from '@/types';
 
 export default async function AdminServicesPage() {
   const services = await getServices();
+  const skills = await getSkills();
 
   return (
     <div className="space-y-6">
@@ -12,7 +13,7 @@ export default async function AdminServicesPage() {
           <h1 className="text-3xl font-heading font-bold mb-2">Services</h1>
           <p className="text-zinc-600 dark:text-zinc-400">Manage your offered services.</p>
         </div>
-        <AddServiceButton />
+        <AddServiceButton skills={skills} />
       </div>
 
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
@@ -41,7 +42,7 @@ export default async function AdminServicesPage() {
                     <td className="px-6 py-4 text-zinc-500 whitespace-nowrap">{service.skill_category || '-'}</td>
                     <td className="px-6 py-4 text-right whitespace-nowrap">
                       <div className="flex justify-end gap-2">
-                        <EditServiceButton service={service} />
+                        <EditServiceButton service={service} skills={skills} />
                         <DeleteServiceButton id={service.id!} />
                       </div>
                     </td>

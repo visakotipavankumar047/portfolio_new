@@ -274,14 +274,15 @@ export async function addService(formData: FormData) {
   const description = formData.get('description') as string;
   const icon = formData.get('icon') as string || null;
   const skill_category = formData.get('skill_category') as string || null;
+  const skill_ids = formData.getAll('skill_ids') as string[];
 
   try {
     await pool.query(
-      `INSERT INTO services (title, description, icon, skill_category) VALUES ($1, $2, $3, $4)`,
-      [title, description, icon, skill_category]
+      `INSERT INTO services (title, description, icon, skill_category, skill_ids) VALUES ($1, $2, $3, $4, $5)`,
+      [title, description, icon, skill_category, skill_ids]
     );
     revalidatePath('/admin/services');
-    revalidatePath('/');
+    revalidatePath('/', 'layout');
     return { success: true };
   } catch (error: unknown) {
     console.error(error);
@@ -294,14 +295,15 @@ export async function editService(id: string, formData: FormData) {
   const description = formData.get('description') as string;
   const icon = formData.get('icon') as string || null;
   const skill_category = formData.get('skill_category') as string || null;
+  const skill_ids = formData.getAll('skill_ids') as string[];
 
   try {
     await pool.query(
-      `UPDATE services SET title = $1, description = $2, icon = $3, skill_category = $4 WHERE id = $5`,
-      [title, description, icon, skill_category, id]
+      `UPDATE services SET title = $1, description = $2, icon = $3, skill_category = $4, skill_ids = $5 WHERE id = $6`,
+      [title, description, icon, skill_category, skill_ids, id]
     );
     revalidatePath('/admin/services');
-    revalidatePath('/');
+    revalidatePath('/', 'layout');
     return { success: true };
   } catch (error: unknown) {
     console.error(error);
@@ -313,7 +315,7 @@ export async function deleteService(id: string) {
   try {
     await pool.query('DELETE FROM services WHERE id = $1', [id]);
     revalidatePath('/admin/services');
-    revalidatePath('/');
+    revalidatePath('/', 'layout');
     return { success: true };
   } catch (error: unknown) {
     return { error: error instanceof Error ? error.message : 'Unknown error' };
