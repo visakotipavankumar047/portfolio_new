@@ -56,7 +56,7 @@ export function Hero() {
         </h1>
         
         <p ref={subTextRef} className="mt-6 text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
-          I build premium, award-winning websites and web applications with a focus on performance, accessibility, and delightful animations.
+          I build AI-powered applications, intelligent automation systems, and modern full-stack products using Generative AI, LLMs, and cloud technologies.
         </p>
         
         <motion.div 

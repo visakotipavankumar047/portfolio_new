@@ -47,16 +47,11 @@ function ProjectCard({ project, index }: { project: Project, index: number }) {
         </p>
         
         <div className="flex flex-wrap gap-2 mb-8 mt-auto">
-          {project.tech_stack?.slice(0, 4).map((tech: string, i: number) => (
+          {project.tech_stack?.map((tech: string, i: number) => (
             <span key={i} className="px-3 py-1 text-xs font-medium rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
               {tech}
             </span>
           ))}
-          {(project.tech_stack?.length || 0) > 4 && (
-            <span className="px-3 py-1 text-xs font-medium rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
-              +{(project.tech_stack?.length || 0) - 4}
-            </span>
-          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mt-auto">

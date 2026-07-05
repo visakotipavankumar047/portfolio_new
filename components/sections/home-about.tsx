@@ -11,11 +11,6 @@ interface HomeAboutProps {
 }
 
 export function HomeAbout({ profile }: HomeAboutProps) {
-  const bio = profile?.bio || "I am a passionate Full Stack Engineer specializing in building exceptional digital experiences. Currently, I'm focused on building accessible, human-centered products at leading tech companies.";
-
-  // Extract a shorter snippet from the bio
-  const shortBio = bio.length > 150 ? bio.substring(0, 150) + '...' : bio;
-
   return (
     <section className="py-24 px-6 bg-zinc-50 dark:bg-zinc-950/50">
       <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
@@ -35,7 +30,7 @@ export function HomeAbout({ profile }: HomeAboutProps) {
           transition={{ delay: 0.1 }}
           className="text-2xl md:text-3xl font-heading font-medium text-zinc-900 dark:text-zinc-100 mb-8 leading-relaxed"
         >
-          {shortBio}
+          I specialize in crafting AI-first digital products that blend intelligent automation, exceptional user experience, and scalable software architecture. From AI agents to enterprise SaaS platforms, I transform ideas into production-ready solutions.
         </motion.p>
         
         <motion.div

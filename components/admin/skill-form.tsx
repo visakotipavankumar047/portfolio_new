@@ -12,12 +12,12 @@ export interface Skill {
   icon?: string | null;
 }
 
-export function SkillFormModal({ 
-  open, 
-  setOpen, 
-  skill 
-}: { 
-  open: boolean; 
+export function SkillFormModal({
+  open,
+  setOpen,
+  skill
+}: {
+  open: boolean;
   setOpen: (b: boolean) => void;
   skill?: Skill;
 }) {
@@ -27,7 +27,7 @@ export function SkillFormModal({
     e.preventDefault();
     setLoading(true);
     const formData = new FormData(e.currentTarget);
-    
+
     let res;
     if (skill) {
       res = await editSkill(skill.id, formData);
@@ -60,12 +60,11 @@ export function SkillFormModal({
               <option value="Frontend">Frontend</option>
               <option value="Backend">Backend</option>
               <option value="Database">Database</option>
-              <option value="DevOps">DevOps</option>
               <option value="Cloud & DevOps">Cloud & DevOps</option>
               <option value="Machine Learning">Machine Learning</option>
-              <option value="AI Tools">AI Tools</option>
+              <option value="AI Tools & LLM">AI Tools & LLM</option>
               <option value="Design">Design</option>
-              <option value="Other">Other</option>
+              <option value="Programming Languages & Other">Programming Languages & Other</option>
             </select>
           </div>
           <div>
@@ -80,17 +79,17 @@ export function SkillFormModal({
             <label className="block text-sm font-medium mb-1">Progress (%)</label>
             <input name="progress" type="number" min="0" max="100" required defaultValue={skill?.progress || ''} placeholder="e.g. 90" className="w-full px-3 py-2 border rounded-lg dark:bg-zinc-900 dark:border-zinc-800" />
           </div>
-          
+
           <div className="flex justify-end gap-3 pt-4">
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={() => setOpen(false)}
               className="px-4 py-2 text-sm border rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-900 dark:border-zinc-800"
             >
               Cancel
             </button>
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={loading}
               className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded-lg disabled:opacity-50"
             >
@@ -107,7 +106,7 @@ export function AddSkillButton() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button 
+      <button
         onClick={() => setOpen(true)}
         className="flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"
       >
@@ -122,7 +121,7 @@ export function EditSkillButton({ skill }: { skill: Skill }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button 
+      <button
         onClick={() => setOpen(true)}
         className="p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
       >
@@ -144,7 +143,7 @@ export function DeleteSkillButton({ id }: { id: string }) {
   };
 
   return (
-    <button 
+    <button
       onClick={handleDelete}
       disabled={loading}
       className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950 rounded-lg transition-colors disabled:opacity-50"
