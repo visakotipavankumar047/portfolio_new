@@ -63,6 +63,7 @@ export function SkillFormModal({
               <option value="DevOps">DevOps</option>
               <option value="Cloud & DevOps">Cloud & DevOps</option>
               <option value="Machine Learning">Machine Learning</option>
+              <option value="AI Tools">AI Tools</option>
               <option value="Design">Design</option>
               <option value="Other">Other</option>
             </select>
