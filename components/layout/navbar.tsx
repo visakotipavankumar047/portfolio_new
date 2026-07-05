@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import Link from 'next/link';
 
@@ -60,12 +60,6 @@ export function Navbar() {
               {link.name}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className="ml-4 h-10 px-5 flex items-center justify-center rounded-full bg-black text-white dark:bg-white dark:text-black text-sm font-medium hover:scale-105 active:scale-95 transition-transform"
-          >
-            Let's Talk
-          </Link>
         </nav>
 
         {/* Mobile Menu Button - simplified for now */}

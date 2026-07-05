@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { LenisProvider } from "@/components/providers/lenis-provider";
-import { CustomCursor } from "@/components/ui/custom-cursor";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
 const dmSansHeading = DM_Sans({ subsets: ['latin'], variable: '--font-heading' });
