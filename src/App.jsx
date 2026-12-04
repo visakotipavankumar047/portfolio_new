@@ -11,6 +11,7 @@ import { navigation } from './constants/navigation'
 import { lazy, Suspense } from 'react'
 
 const Character = lazy(() => import('./pages/Character'))
+const Skills = lazy(() => import('./pages/Skills'))
 
 export default function App() {
   return (
@@ -21,7 +22,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<><Hero /><About /><Expertise /><Experience /><Projects /></>} />
             <Route path="/about" element={<Suspense fallback={<div role="status" className="flex min-h-svh items-center justify-center bg-vice-dark font-body text-vice-cream">Loading the character…</div>}><Character /></Suspense>} />
-            {navigation.filter(page => page.path !== '/' && page.path !== '/about').map(page => (
+            <Route path="/skills" element={<Suspense fallback={<div role="status" className="flex min-h-svh items-center justify-center bg-vice-dark font-body text-vice-cream">Opening the skill atlas…</div>}><Skills /></Suspense>} />
+            {navigation.filter(page => !['/', '/about', '/skills'].includes(page.path)).map(page => (
               <Route key={page.id} path={page.path} element={
                 <section className="relative flex min-h-svh items-center overflow-hidden bg-vice-dark px-8 py-28 font-body text-vice-cream sm:px-16">
                   <img src="/images/vice-city/skyline.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-15" />

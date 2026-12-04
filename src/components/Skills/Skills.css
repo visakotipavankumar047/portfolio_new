@@ -1,0 +1,13 @@
+.skills-map-stage { cursor: grab; user-select: none; }
+.skills-map-stage[data-dragging='true'] { cursor: grabbing; }
+.map-water { background: radial-gradient(ellipse at 45% 35%, var(--color-map-shallow), var(--color-map-ocean) 75%); }
+.map-water-lines { color: var(--color-map-foam); opacity: 0.22; animation: skill-water-flow 14s ease-in-out infinite; }
+.map-breeze { position: absolute; left: -8%; width: 55px; height: 1px; background: var(--color-map-foam); opacity: 0; animation: skill-map-breeze linear infinite; }
+.skills-map-stage[data-moving='false'] .map-water-lines, .skills-map-stage[data-moving='false'] .map-breeze { animation-play-state: paused; }
+.map-control { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--hero-border); border-radius: 10px; background: var(--color-vice-dark); color: var(--color-vice-cream); cursor: pointer; transition: background-color 160ms, color 160ms; }
+.map-control:hover:not(:disabled) { background: var(--color-vice-blush); color: var(--color-vice-dark); }
+.map-control:disabled { opacity: 0.45; cursor: default; }
+.map-control:focus-visible { outline: 2px solid var(--color-vice-blue); outline-offset: 4px; }
+@keyframes skill-water-flow { 0%, 100% { transform: translate(-2%, 1%); opacity: 0.16; } 50% { transform: translate(2%, -1%); opacity: 0.3; } }
+@keyframes skill-map-breeze { 0% { transform: translate(0, 10px) rotate(-8deg); opacity: 0; } 15%, 80% { opacity: 0.22; } 100% { transform: translate(110vw, -30px) rotate(-8deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .map-water-lines, .map-breeze { animation: none; } .map-control { transition: none; } }
