@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pavan Kumar | Portfolio</title>
+  <meta name="description" content="Pavan Kumar — creative developer. A little imagination, a whole lot of possibility." />
+  <link rel="preload" href="/fonts/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin />
+  <style>
+    :root { --boot-background: #100b1f; --boot-foreground: #fff1dc; }
+    .boot-screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: var(--boot-background); color: var(--boot-foreground); font: 14px sans-serif; }
+    .boot-screen img { width: 208px; height: 208px; object-fit: contain; mix-blend-mode: screen; }
+  </style>
+</head>
+
+<body>
+  <div id="root">
+    <div class="boot-screen" role="status">
+      <img src="/logo.png" alt="Vice" width="1254" height="1254" />
+      <span>Preparing the boulevard</span>
+      <noscript>Enable JavaScript to enter the portfolio.</noscript>
+    </div>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

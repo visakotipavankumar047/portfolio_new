@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+    --color-vice-pink: #ff4fa3;
+    --color-vice-orange: #ff8c42;
+    --color-vice-purple: #8b5cf6;
+    --color-vice-dark: #100b1f;
+    --color-vice-panel: #181123;
+    --color-vice-nav: #10172b;
+    --color-vice-palm: #254571;
+    --color-vice-blush: #ffb2cd;
+    --color-vice-blue: #43d9e7;
+    --color-vice-cream: #fff1dc;
+
+    --font-heading: "Anton", sans-serif;
+    --font-body: "Space Grotesk", sans-serif;
+    --font-display: "Permanent Marker", cursive;
+}
+
+html {
+    background: #100b1f;
+    color: #fff1dc;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+}
+
+::selection {
+    background: #ff4fa3;
+    color: white;
+}
+
+canvas {
+    display: block;
+}

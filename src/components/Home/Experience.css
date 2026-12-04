@@ -1,0 +1,14 @@
+.experience-city { position: absolute; inset: -16px; animation: experience-city-drift 28s ease-in-out infinite; }
+.experience-window { position: absolute; width: 0.45%; height: 1.05%; background: var(--color-vice-orange); opacity: 0; transition: opacity 0.8s ease-in-out; }
+.experience-window:nth-of-type(3n) { background: var(--color-vice-blue); }
+.experience-window:nth-of-type(5n) { background: var(--color-vice-blush); }
+.experience-window.is-lit { opacity: 0.95; }
+[data-moving='false'] .experience-city { animation-play-state: paused; }
+@keyframes experience-city-drift {
+  0%, 100% { transform: translate(-7px, 0) scale(1.015); }
+  50% { transform: translate(7px, -8px) scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-city { animation: none; }
+  .experience-window { transition: none; }
+}

@@ -1,0 +1,17 @@
+.footer-building { background: var(--color-vice-dark); border: 1px solid var(--color-vice-palm); border-bottom: 0; }
+.footer-window { display: block; align-self: center; height: min(8px, 100%); background: var(--color-vice-palm); opacity: 0.3; transition: background-color 1s ease, opacity 1s ease; }
+.footer-window.is-lit { background: var(--color-vice-orange); opacity: 0.9; }
+.footer-window.is-lit:nth-child(3n) { background: var(--color-vice-blue); }
+.footer-window.is-lit:nth-child(5n) { background: var(--color-vice-blush); }
+.footer-city-far { animation: footer-horizon 24s ease-in-out infinite; }
+.footer-city-near { animation: footer-horizon 19s -6s ease-in-out infinite; }
+.footer-palm { position: absolute; bottom: -12px; width: clamp(150px, 22vw, 240px); height: 110%; background: var(--color-vice-palm); mask: url('/images/vice-city/palm.png') center bottom / contain no-repeat; transform-origin: 50% 98%; animation: footer-palm-breeze 12s ease-in-out infinite; }
+.footer-palm-left { left: 3%; }
+.footer-palm-right { right: 5%; height: 120%; animation-duration: 15s; animation-delay: -7s; }
+[data-moving='false'] .footer-palm, [data-moving='false'] .footer-city-far, [data-moving='false'] .footer-city-near { animation-play-state: paused; }
+@keyframes footer-horizon { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+@keyframes footer-palm-breeze { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .footer-palm, .footer-city-far, .footer-city-near { animation: none; }
+  .footer-window { transition: none; }
+}

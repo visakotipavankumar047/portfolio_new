@@ -1,0 +1,19 @@
+.about-palm {
+  position: absolute;
+  width: clamp(320px, 45vw, 760px);
+  aspect-ratio: 2 / 3;
+  background: var(--color-vice-palm);
+  mask: url('/images/vice-city/palm.png') center bottom / contain no-repeat;
+  transform-origin: 50% 98%;
+  animation: about-breeze 16s -4s ease-in-out infinite;
+}
+.about-palm-left { left: -22%; top: -10%; opacity: 0.3; }
+.about-palm-right { right: -18%; bottom: -22%; opacity: 0.5; animation-duration: 20s; animation-delay: -11s; }
+[data-moving='false'] .about-palm { animation-play-state: paused; }
+@keyframes about-breeze {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-palm { animation: none; }
+}

@@ -1,0 +1,18 @@
+.character-city { animation: character-city-drift 26s ease-in-out infinite; }
+.character-window { position: absolute; width: 0.35%; height: 0.7%; background: var(--color-vice-orange); opacity: 0.2; animation: character-window-glimmer ease-in-out infinite; }
+.character-window:nth-of-type(3n) { background: var(--color-vice-blue); }
+.character-palm { position: absolute; bottom: -8%; width: clamp(240px, 30vw, 520px); height: 85%; background: var(--color-vice-palm); mask: url('/images/vice-city/palm.png') center bottom / contain no-repeat; transform-origin: 50% 98%; animation: character-palm-breeze 11s ease-in-out infinite; opacity: 0.6; }
+.character-palm-left { left: -12%; }
+.character-palm-right { right: -14%; animation-duration: 15s; animation-delay: -6s; }
+.character-air { position: absolute; left: -4%; width: 3px; height: 3px; border-radius: 50%; background: var(--color-vice-cream); opacity: 0; animation: character-air-drift linear infinite; }
+.character-air:nth-of-type(3n) { width: 32px; height: 1px; }
+.character-portrait { animation: character-portrait-breathe 16s ease-in-out infinite; }
+.character-backdrop[data-moving='false'] *, .character-hero[data-paused='true'] .character-portrait, .character-hero[data-moving='false'] .character-portrait { animation-play-state: paused; }
+@keyframes character-city-drift { 0%, 100% { transform: translateX(-5px) scale(1.02); } 50% { transform: translateX(5px) scale(1.04); } }
+@keyframes character-palm-breeze { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes character-window-glimmer { 0%, 100% { opacity: 0.15; } 45% { opacity: 0.85; } 70% { opacity: 0.3; } }
+@keyframes character-air-drift { 0% { transform: translate(0, 5px); opacity: 0; } 15%, 80% { opacity: 0.2; } 100% { transform: translate(110vw, -35px); opacity: 0; } }
+@keyframes character-portrait-breathe { 0%, 100% { transform: scale(1.015); } 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) {
+  .character-city, .character-window, .character-palm, .character-air, .character-portrait { animation: none; }
+}
