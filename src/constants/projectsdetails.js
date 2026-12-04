@@ -1,3 +1,5 @@
+import { homeProjects } from './projects.js';
+
 // ==================================================
 // DETAILED PROJECT INFORMATION
 // ==================================================
@@ -246,6 +248,8 @@ const projectDetails = {
 
     "project-003": {
         missionTitle: "THE GAMING REVOLUTION",
+
+        scene: "Neon nights. Live conversations. Find your squad.",
 
         role: "Full Stack Developer & UI/UX Designer",
 

@@ -19,6 +19,7 @@ export const skills = [
         color: "#8B5CF6",
         technologies: [
             "Figma",
+            "Sketch",
             "UI/UX Design",
             "Prototyping",
             "Design Systems",

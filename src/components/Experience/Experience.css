@@ -1,0 +1,21 @@
+.career-page { background: transparent; }
+.career-sky { background: linear-gradient(180deg, var(--color-vice-dark), var(--color-vice-nav) 45%, #263b50 72%, #77516a); }
+.career-scene-shade { background: linear-gradient(180deg, rgb(16 11 31 / 40%), transparent 50%, rgb(16 11 31 / 15%)); }
+.career-stage { background: rgb(16 23 43 / 15%); }
+.career-drive-car { transform: translateX(var(--car-travel, 0vw)); filter: drop-shadow(0 8px 9px rgb(0 0 0 / 25%)); }
+.career-wheel { transform-box: view-box; transform: rotate(var(--wheel-turn, 0deg)); }
+.career-road-markings { background: repeating-linear-gradient(90deg, var(--color-vice-cream) 0 48px, transparent 48px 100px); background-position-x: var(--road-offset, 0px); }
+.career-palm { bottom: -5svh; height: 82svh; opacity: 0.45; filter: brightness(0.55) saturate(0.7); animation: career-palm-breeze 7s ease-in-out infinite alternate; }
+.career-palm-0 { left: -12%; }
+.career-palm-1 { right: -12%; transform: scaleX(-1); animation-name: career-palm-breeze-flipped; }
+.career-palm-2 { left: 10%; height: 52svh; opacity: 0.12; }
+.career-palm-3 { right: 10%; height: 58svh; opacity: 0.16; animation-name: career-palm-breeze-flipped; }
+.career-raindrop { border-radius: 50% 50% 60% 60%; opacity: 0; animation: career-rainfall 2s linear infinite; }
+[data-moving='false'] .career-palm, [data-moving='false'] .career-raindrop { animation-play-state: paused; }
+[data-rain='false'] .career-rain { display: none; }
+.career-role-copy { scrollbar-width: thin; scrollbar-color: var(--color-vice-blush) var(--color-vice-nav); }
+@keyframes career-palm-breeze { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes career-palm-breeze-flipped { from { transform: scaleX(-1) rotate(-2deg); } to { transform: scaleX(-1) rotate(2deg); } }
+@keyframes career-rainfall { 0% { transform: translate3d(8px, -2svh, 0); opacity: 0; } 8%, 90% { opacity: 0.55; } 100% { transform: translate3d(-14px, 105svh, 0); opacity: 0; } }
+@media (max-width: 639px) { .career-palm-0 { left: -60%; } .career-palm-1 { right: -60%; } .career-palm-2 { left: -25%; } .career-palm-3 { right: -25%; } }
+@media (prefers-reduced-motion: reduce) { .career-palm, .career-raindrop { animation: none; } .career-raindrop { display: none; } }

@@ -5,6 +5,7 @@ import { FolderOpen, Globe2, Pause, Play } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { homeProjects } from '../../constants/projects'
+import GamingAtmosphere from '../Projects/GamingAtmosphere'
 
 gsap.registerPlugin(ScrollTrigger)
 const MotionLink = motion.create(Link)
@@ -82,6 +83,7 @@ function ProjectArtwork({ project, paused, wide }) {
       <div ref={frameRef} className={`relative isolate overflow-hidden rounded-xl bg-vice-nav ${wide ? 'aspect-4/3 sm:aspect-16/8' : 'aspect-4/3 sm:aspect-16/11'}`}>
         <img data-project-photo src={`/images/projects/${image.src}`} alt={image.alt} width={image.width} height={image.height}
           loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        {project.slug === 'clipsquad' && <GamingAtmosphere paused={paused} />}
         {project.slug === 'ronin' && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden [perspective:700px]" aria-hidden="true">
             {Array.from({ length: 12 }, (_, index) => (

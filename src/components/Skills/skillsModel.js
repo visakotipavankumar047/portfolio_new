@@ -9,6 +9,7 @@ export const technologyAssets = {
   'Three.js': { file: 'threejs.svg' },
   GSAP: { file: 'gsap.svg' },
   Figma: { file: 'figma.svg' },
+  Sketch: { file: 'sketch.png' },
   'UI/UX Design': { file: 'uiux.svg', concept: true },
   Prototyping: { file: 'prototyping.svg', concept: true },
   'Design Systems': { file: 'designsystems.svg', concept: true },

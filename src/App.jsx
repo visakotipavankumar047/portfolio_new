@@ -12,6 +12,8 @@ import { lazy, Suspense } from 'react'
 
 const Character = lazy(() => import('./pages/Character'))
 const Skills = lazy(() => import('./pages/Skills'))
+const ProjectArchive = lazy(() => import('./pages/Projects'))
+const CareerArchive = lazy(() => import('./pages/Experience'))
 
 export default function App() {
   return (
@@ -23,7 +25,9 @@ export default function App() {
             <Route path="/" element={<><Hero /><About /><Expertise /><Experience /><Projects /></>} />
             <Route path="/about" element={<Suspense fallback={<div role="status" className="flex min-h-svh items-center justify-center bg-vice-dark font-body text-vice-cream">Loading the character…</div>}><Character /></Suspense>} />
             <Route path="/skills" element={<Suspense fallback={<div role="status" className="flex min-h-svh items-center justify-center bg-vice-dark font-body text-vice-cream">Opening the skill atlas…</div>}><Skills /></Suspense>} />
-            {navigation.filter(page => !['/', '/about', '/skills'].includes(page.path)).map(page => (
+            <Route path="/projects/:slug?" element={<Suspense fallback={<div role="status" className="flex min-h-svh items-center justify-center bg-vice-dark font-body text-vice-cream">Entering the mission archive…</div>}><ProjectArchive /></Suspense>} />
+            <Route path="/experience" element={<Suspense fallback={<div role="status" className="flex min-h-svh items-center justify-center bg-vice-nav font-body text-vice-cream">Taking the scenic route…</div>}><CareerArchive /></Suspense>} />
+            {navigation.filter(page => !['/', '/about', '/skills', '/projects', '/experience'].includes(page.path)).map(page => (
               <Route key={page.id} path={page.path} element={
                 <section className="relative flex min-h-svh items-center overflow-hidden bg-vice-dark px-8 py-28 font-body text-vice-cream sm:px-16">
                   <img src="/images/vice-city/skyline.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-15" />

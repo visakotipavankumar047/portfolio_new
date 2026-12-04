@@ -3,8 +3,9 @@ import { readFileSync, existsSync } from 'node:fs'
 import { test } from 'node:test'
 import { constrainCamera, districtCamera, routePath, skillDistricts, technologyAssets } from './skillsModel.js'
 
-test('all 25 skill entries have local, valid logo or discipline artwork', () => {
-  assert.equal(skillDistricts.reduce((count, district) => count + district.technologies.length, 0), 25)
+test('all 26 skill entries have local, valid logo or discipline artwork', () => {
+  assert.equal(skillDistricts.reduce((count, district) => count + district.technologies.length, 0), 26)
+  assert.ok(skillDistricts.find(district => district.id === 'design').technologies.includes('Sketch'))
   for (const district of skillDistricts) {
     for (const technology of district.technologies) {
       const asset = technologyAssets[technology]

@@ -1,3 +1,5 @@
+import { homeExperience } from './experience.js';
+
 // ==================================================
 // DETAILED PROFESSIONAL EXPERIENCE DATA
 // ==================================================

@@ -1,0 +1,21 @@
+.project-archive { --archive-surface: #191a22; --archive-overlay: #151321; --archive-glint: #e6ccaa; background: var(--archive-surface); transition: background-color 800ms; }
+.project-archive[data-theme='mosaic-spaces'] { --archive-surface: #211c1b; --archive-overlay: #211b1c; --archive-glint: #e6ccaa; }
+.project-archive[data-theme='ronin'] { --archive-surface: #170f17; --archive-overlay: #170f17; --archive-glint: #e67575; }
+.project-archive[data-theme='clipsquad'] { --archive-surface: #101727; --archive-overlay: #101727; --archive-glint: #43d9e7; }
+.archive-backdrop-layer { position: absolute; inset: -24px; opacity: 0; transition: opacity 850ms ease; }
+.archive-backdrop-layer[data-active='true'] { opacity: 1; }
+.archive-scene-shade { background: var(--archive-overlay); opacity: 0.85; }
+.archive-scene-ronin .archive-scene-shade { opacity: 0.75; }
+.archive-atmosphere { position: absolute; inset: 0; opacity: 0; transition: opacity 650ms ease; }
+.archive-atmosphere[data-active='true'] { opacity: 1; }
+.archive-sunlight { position: absolute; top: -20%; left: 10%; width: 25%; height: 140%; background: var(--archive-glint); opacity: 0.035; transform: rotate(24deg); animation: archive-light-drift 20s ease-in-out infinite; }
+.archive-dust { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--archive-glint); opacity: 0; animation: archive-dust-drift 12s ease-in-out infinite; }
+.archive-wind { position: absolute; right: -15%; width: 90px; height: 1px; background: var(--archive-glint); opacity: 0; animation: archive-wind-flow 3.8s linear infinite; }
+.archive-gaming-particle { position: absolute; width: 5px; height: 5px; border: 1px solid var(--archive-glint); opacity: 0; animation: archive-dust-drift 7s linear infinite; }
+.archive-voice-bar { display: block; width: 6px; background: var(--archive-glint); transform-origin: center bottom; animation: archive-voice 1.3s ease-in-out infinite; }
+.archive-atmosphere[data-active='false'] *, .archive-backdrop[data-moving='false'] * { animation-play-state: paused; }
+@keyframes archive-light-drift { 0%, 100% { transform: translateX(-30px) rotate(24deg); } 50% { transform: translateX(50px) rotate(24deg); } }
+@keyframes archive-dust-drift { 0% { transform: translate(0, 35px); opacity: 0; } 20%, 75% { opacity: 0.25; } 100% { transform: translate(55px, -80px); opacity: 0; } }
+@keyframes archive-wind-flow { 0% { transform: translate(0, 0) rotate(-12deg); opacity: 0; } 15%, 80% { opacity: 0.13; } 100% { transform: translate(-125vw, 100px) rotate(-12deg); opacity: 0; } }
+@keyframes archive-voice { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .project-archive, .archive-backdrop-layer, .archive-atmosphere { transition: none; } .archive-sunlight, .archive-dust, .archive-wind, .archive-gaming-particle, .archive-voice-bar { animation: none; } }
