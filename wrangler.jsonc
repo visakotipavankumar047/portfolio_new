@@ -1,37 +1,11 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
-	"name": "portfolio",
-	"compatibility_date": "2026-07-04",
-	"workers_dev": true,
-	"preview_urls": true,
-	"keep_names": false,
-	"compatibility_flags": [
-		"nodejs_compat",
-		"global_fetch_strictly_public"
-	],
-	"vars": {
-		"NEXT_PUBLIC_SUPABASE_URL": "https://eltuklputvpzxgcwssog.supabase.co",
-		"NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_FTpa9Wx5yjlA79I9TQ4dyA_k2qzKLVT",
-		"DATABASE_URL": "postgresql://postgres.eltuklputvpzxgcwssog:Cxl3NRvl5H6tjAjD@aws-1-ap-southeast-2.pooler.supabase.com:6543/postgres?pgbouncer=true",
-		"BETTER_AUTH_SECRET": "OYYvEovKR86FmMgoSyfTXYiuEmvr2BlE",
-		"BETTER_AUTH_URL": "https://pavankumarportfolio.qzz.io/"
-	},
-	"assets": {
-		"directory": ".open-next/assets",
-		"binding": "ASSETS"
-	},
-	"services": [
-		{
-			// Self-reference service binding, the service name must match the worker name
-			// see https://opennext.js.org/cloudflare/caching
-			"binding": "WORKER_SELF_REFERENCE",
-			"service": "portfolio"
-		}
-	],
-	"images": {
-		// Enable image optimization
-		// see https://opennext.js.org/cloudflare/howtos/image
-		"binding": "IMAGES"
-	}
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-07-04",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
 }
